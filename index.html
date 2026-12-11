@@ -254,8 +254,14 @@
           return {
             tooltip: {
               trigger: "axis",
-              position: function(pt) {
-                return [pt[0], "10%"];
+              confine: true,
+              position: function(pt, params, dom, rect, size) {
+                // keep the tooltip inside the chart (and viewport)
+                var x = Math.min(
+                  Math.max(pt[0], 0),
+                  size.viewSize[0] - size.contentSize[0]
+                );
+                return [x, "10%"];
               }
             },
             title: {
